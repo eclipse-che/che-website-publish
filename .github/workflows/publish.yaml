@@ -21,13 +21,13 @@ jobs:
     container: node:18
     steps:
       - name: Checkout local code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: eclipse-che/che-website-publish
           ref: main
           path: che-website-publish
       - name: Checkout che-website main branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: eclipse-che/che-website
           ref: main
@@ -37,7 +37,7 @@ jobs:
         working-directory: che-website
 
       - name: Checkout che-docs publication branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: eclipse-che/che-docs
           ref: publication
@@ -49,9 +49,10 @@ jobs:
           cp -R che-website-publish/static/* che-website/build/che
           
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./che-website/build/che
           publish_branch: publish
+          external_repository: eclipse-che/che-website-publish
           force_orphan: false
