@@ -486,6 +486,12 @@
   <li class="nav-item is-current-page" data-depth="3">
     <a class="nav-link" href="./">Distribute AI skills with Lola</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../override-recommended-ai-agent-configuration/">Override the recommended AI assistant configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../disable-ai-agent-configuration-initialization/">Disable the AI assistant configuration initialization</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -936,6 +942,15 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../administration-guide/enabling-container-run-capabilities/">Enabling container run capabilities</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../administration-guide/preparing-a-lola-module/">Prepare a Lola module for Che workspaces</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../administration-guide/configuring-a-recommended-ai-agent-configuration/">Install the recommended AI assistant configuration in every workspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../administration-guide/ref_ai-assistant-configuration/">AI assistant configuration reference</a>
+  </li>
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
@@ -1136,7 +1151,7 @@
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Lola manages skills, commands, and agents only. It does not persist assistant-specific settings, MCP server configurations, or plugin caches. For full Claude Code configuration persistence, see Additional resources.</p>
+<p>Lola manages skills, commands, agents, instructions, and MCP server declarations. It does not persist assistant-specific settings, credentials, or plugin caches. For full Claude Code configuration persistence, see Additional resources.</p>
 </div>
 </td>
 </tr>
@@ -1152,21 +1167,25 @@
 <p>Lola installed in the workspace container image or available on <code>PATH</code>. To install Lola:</p>
 <div class="listingblock">
 <div class="content">
-<pre>$ uv tool install lola-ai</pre>
+<pre>$ uv tool install "git+https://github.com/LobsterTrap/lola@53b3687975b373c856fc67b9a8f18c395c76fca4"</pre>
 </div>
+</div>
+<div class="paragraph">
+<p>The released package, <code>uv tool install lola-ai</code>, predates the agent-plugin layout and installs only the skills of such a module.</p>
 </div>
 </li>
 <li>
 <p>A Git repository containing a Lola module. At minimum, the module should contain:</p>
 <div class="listingblock">
 <div class="content">
-<pre>module/
-  skills/
-    &lt;skill-name&gt;/
-      SKILL.md
+<pre>plugin.json
+skills/
+  &lt;skill-name&gt;/
+    SKILL.md
+dev.getlola/
+  AGENTS.md
   commands/
-    &lt;command-name&gt;.md
-  AGENTS.md</pre>
+    &lt;command-name&gt;.md</pre>
 </div>
 </div>
 </li>
@@ -1182,14 +1201,18 @@
 <p>Create a <code>.lola-req</code> file at the root of your project repository with a reference to the module:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text"><em>&lt;git_repository_url&gt;</em>@main#subdirectory=module&amp;assistant=<em>&lt;assistant&gt;</em> <i class="conum" data-value="1"></i><b>(1)</b></code></pre>
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text"><em>&lt;git_repository_url&gt;</em>.git@main#assistant=<em>&lt;assistant&gt;</em> <i class="conum" data-value="1"></i><b>(1)</b> <i class="conum" data-value="2"></i><b>(2)</b></code></pre>
 </div>
 </div>
 <div class="colist arabic">
 <table>
 <tr>
 <td><i class="conum" data-value="1"></i><b>1</b></td>
-<td>Replace <code><em>&lt;git_repository_url&gt;</em></code> with the URL of your Lola module repository. Replace <code><em>&lt;assistant&gt;</em></code> with the target assistant: <code>claude-code</code>, <code>cursor</code>, <code>copilot</code>, <code>gemini-cli</code>, or <code>opencode</code>. The <code>subdirectory</code> fragment points to the module root inside the repository.</td>
+<td>Replace <code><em>&lt;git_repository_url&gt;</em></code> with the URL of your Lola module repository. Replace <code><em>&lt;assistant&gt;</em></code> with the target assistant: <code>claude-code</code>, <code>cursor</code>, <code>copilot-vscode</code>, <code>copilot-cli</code>, <code>gemini-cli</code>, or <code>opencode</code>. Add <code>subdirectory=<em>&lt;path&gt;</em></code> to the fragment when the module is not at the repository root.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Keep the <code>.git</code> suffix: Lola reads the <code>@main</code> ref only from a clone URL that ends in <code>.git</code>. Without the suffix, it treats the ref as part of the repository name.</td>
 </tr>
 </table>
 </div>
@@ -1205,6 +1228,24 @@
 <p>Lola clones the module, extracts skills and commands, and writes them into the target assistant&#8217;s native directory structure in the project directory.</p>
 </div>
 </li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><code>lola sync</code> does not refresh a module that it already installed in this project: it skips the Git fetch while the module is registered, and it skips an assistant that already has the installation. New commits in the module repository do not reach the project. To install the current content, run <code>lola mod update <em>&lt;module_name&gt;</em></code> and then <code>lola update <em>&lt;module_name&gt;</em></code>. Without a module name, both commands act on every registered module. <code>lola mod update</code> replaces the module copy that every project shares, and <code>lola update</code> rewrites it in every project where it is installed, so save local edits there first.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
 <li>
 <p>Optional: To automate the sync at workspace startup, add a <code>postStart</code> command to your devfile:</p>
 <div class="listingblock">
@@ -1284,7 +1325,7 @@ events:
 <p>Lola must be installed in the workspace container image or installed at startup.</p>
 </li>
 <li>
-<p>Manages skills, commands, and agents only. Does not persist assistant-specific settings, MCP server configurations, or plugin caches.</p>
+<p>Manages skills, commands, agents, instructions, and MCP server declarations. Does not persist assistant-specific settings or plugin caches.</p>
 </li>
 <li>
 <p>Changes to skills and commands are not synced back to the source repository. The module repository is the single source of truth.</p>

@@ -486,6 +486,12 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../develop/distribute-claude-code-skills-with-lola/">Distribute AI skills with Lola</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../develop/override-recommended-ai-agent-configuration/">Override the recommended AI assistant configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../develop/disable-ai-agent-configuration-initialization/">Disable the AI assistant configuration initialization</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -936,6 +942,15 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../administration-guide/enabling-container-run-capabilities/">Enabling container run capabilities</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../administration-guide/preparing-a-lola-module/">Prepare a Lola module for Che workspaces</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../administration-guide/configuring-a-recommended-ai-agent-configuration/">Install the recommended AI assistant configuration in every workspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../administration-guide/ref_ai-assistant-configuration/">AI assistant configuration reference</a>
+  </li>
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
@@ -1118,6 +1133,8 @@
 </aside>
 <article class="doc">
 <h1 class="page">Give developers credential-free Git access</h1>
+<div id="preamble">
+<div class="sectionbody">
 <div class="admonitionblock note">
 <table>
 <tr>
@@ -1162,6 +1179,188 @@
 <p><a href="../configuring-oauth-2-for-microsoft-azure-devops-services/" class="xref page">Connect Azure DevOps with Microsoft Entra ID</a></p>
 </li>
 </ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configuring-automatic-oauth-token-refresh"><a class="anchor" href="#configuring-automatic-oauth-token-refresh"></a>Refresh OAuth tokens automatically</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Git providers issue short-lived OAuth tokens: GitLab, for example, issues tokens that expire after two hours. Che refreshes a token when it reads the token and the provider no longer accepts it, but nothing reads the token of a user who is not interacting with Che at that moment. A workspace that is left running therefore keeps an expired token in its Git credentials, and Git operations such as <code>git pull</code> and <code>git push</code> fail until the user restarts the workspace or authorizes the Git provider again.</p>
+</div>
+<div class="paragraph">
+<p>To avoid this, you can configure the Che server to refresh OAuth tokens in the background, before they expire. When the feature is enabled, a scheduled job periodically does the following:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Reads the running and starting workspaces across the cluster.</p>
+</li>
+<li>
+<p>Determines which Git providers serve the repositories that the devfiles of those workspaces define, so that only the providers that are in use are contacted.</p>
+</li>
+<li>
+<p>Refreshes the OAuth tokens in the namespaces of the owners of those workspaces, and updates the token Secrets and the Git credentials of the running workspaces.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Only tokens that users obtained through the Che OAuth integration are refreshed. Personal access tokens that users configured manually are not affected.</p>
+</div>
+<div class="paragraph">
+<p>The job is disabled by default. To enable it, configure the <code>spec.gitServices.oauthTokenRefresh</code> section of the <code>CheCluster</code> custom resource.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have an active <code>kubectl</code> session with administrative permissions to the destination Kubernetes cluster. See <a href="https://kubernetes.io/docs/reference/kubectl/overview/">Overview of kubectl</a>.</p>
+</li>
+<li>
+<p>You have configured OAuth between Che and at least one Git provider.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Enable the automatic OAuth token refresh by patching the <code>CheCluster</code> custom resource:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-terminal hljs" data-lang="terminal">$ kubectl patch checluster eclipse-che \
+    --namespace eclipse-che \
+    --type merge \
+    --patch '{
+      "spec": {
+        "gitServices": {
+          "oauthTokenRefresh": {
+            "enabled": true
+          }
+        }
+      }
+    }'</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Optional: Set how often the tokens are refreshed. The default is <code>600</code> seconds.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-terminal hljs" data-lang="terminal">$ kubectl patch checluster eclipse-che \
+    --namespace eclipse-che \
+    --type merge \
+    --patch '{
+      "spec": {
+        "gitServices": {
+          "oauthTokenRefresh": {
+            "enabled": true,
+            "periodSec": <em>&lt;period_in_seconds&gt;</em>
+          }
+        }
+      }
+    }'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where <code><em>&lt;period_in_seconds&gt;</em></code> is greater than <code>0</code>. Set a period that is shorter than the lifetime of the tokens that your Git provider issues. To disable the job, set the <code>enabled</code> field to <code>false</code> rather than setting the period to <code>0</code>.</p>
+</div>
+</li>
+</ol>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Supported fields for the <code>oauthTokenRefresh</code> key</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Field</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enables automatic refreshing of OAuth tokens before they expire.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>periodSec</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>600</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How often OAuth tokens are refreshed, in seconds. Must be greater than <code>0</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The following limitations apply:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Only the providers of the repositories that a workspace devfile defines are taken into account. A repository that a user clones manually in the workspace terminal does not cause the token of its provider to be refreshed.</p>
+</li>
+<li>
+<p>Only tokens of providers that issue refresh tokens are refreshed. A token for which no refresh token is stored is skipped, and the user must authorize the Git provider again when the token expires.</p>
+</li>
+<li>
+<p>Only namespaces that Che manages and whose running workspaces identify a single creator are processed. Tokens in namespaces that are shared by several users are not refreshed. Identities that do not provide a user ID, such as those of some OIDC providers, also prevent the refresh.</p>
+</li>
+<li>
+<p>Tokens that do not expire, such as GitHub OAuth App tokens, are not refreshed.</p>
+</li>
+<li>
+<p>If refreshing one token fails, the remaining tokens are still refreshed, and the failed token is retried on the next run of the job.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Verification</div>
+<ol class="arabic">
+<li>
+<p>Verify that the Che server is configured to refresh the tokens:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-terminal hljs" data-lang="terminal">$ kubectl exec deploy/che \
+    --namespace eclipse-che -- \
+    env | grep CHE_OAUTH_TOKEN__REFRESH</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output should report <code>CHE_OAUTH_TOKEN__REFRESH_ENABLED=true</code> and the configured period.</p>
+</div>
+</li>
+<li>
+<p>Start a workspace from a repository that is hosted by a Git provider you configured OAuth for, and list the token Secrets in the user namespace:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-terminal hljs" data-lang="terminal">$ kubectl get secrets \
+    --namespace <em>&lt;user_namespace&gt;</em> \
+    -l app.kubernetes.io/part-of=che.eclipse.org,app.kubernetes.io/component=scm-personal-access-token \
+    -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.metadata.resourceVersion}{"\n"}{end}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Keep the workspace running, and run the command again after the configured period has elapsed. Only running and starting workspaces are inspected, so the tokens are no longer refreshed after the workspace stops. The resource version of the <code>Secret</code> that holds the OAuth token changes every time the token is refreshed.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="../../administration-guide/checluster-custom-resource-fields-reference/" class="xref page"><code>CheCluster</code> Custom Resource fields reference</a></p>
+</li>
+<li>
+<p><a href="../../get-started-user/using-a-git-provider-access-token/" class="xref page">Access private repositories with a personal access token</a></p>
+</li>
+</ul>
+</div>
+</div>
 </div>
 </article>
   </div>
