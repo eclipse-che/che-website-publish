@@ -54,5 +54,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./che-website/build/che
           publish_branch: publish
-          external_repository: eclipse-che/che-website-publish
           force_orphan: false
