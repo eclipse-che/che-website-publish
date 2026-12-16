@@ -728,6 +728,9 @@
     <a class="nav-link" href="../connecting-to-github-using-device-authorization/">Connect to GitHub with device authorization</a>
   </li>
   <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../signing-in-to-gitlab-from-the-ide/">Sign in to GitLab from the IDE</a>
+  </li>
+  <li class="nav-item" data-depth="1">
     <a class="nav-link" href="../managing-workspaces-with-apis/">Manage workspaces from the command line</a>
   </li>
   <li class="nav-item" data-depth="1">
@@ -976,6 +979,9 @@
     <a class="nav-link" href="../../administration-guide/configuring-workspaces-endpoints-base-domain/">Configuring workspace endpoints base domain</a>
   </li>
   <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../administration-guide/control-access-to-workspace-endpoints-with-oauth/">Control access to workspace endpoints with OAuth</a>
+  </li>
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../administration-guide/configuring-proxy/">Configuring proxy</a>
   </li>
 </ul>
@@ -1155,7 +1161,7 @@
 <h2 id="setting-up-the-gitlab-authorized-application"><a class="anchor" href="#setting-up-the-gitlab-authorized-application"></a>Setting up the GitLab authorized application</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Set up a GitLab authorized application using OAuth 2.0.</p>
+<p>Set up a GitLab authorized application by using OAuth 2.0.</p>
 </div>
 <div class="ulist">
 <div class="title">Prerequisites</div>
@@ -1169,7 +1175,10 @@
 <div class="title">Procedure</div>
 <ol class="arabic">
 <li>
-<p>Click your avatar and go to <span class="menuseq"><b class="menu">Edit profile</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Applications</b></span>.</p>
+<p>Click your avatar and go to <span class="menuseq"><b class="menu">Edit profile</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="submenu">Access</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Applications</b></span>.</p>
+</li>
+<li>
+<p>Click <strong>Add new application</strong>.</p>
 </li>
 <li>
 <p>Enter <strong>Che</strong> as the <strong>Name</strong>.</p>
@@ -1198,7 +1207,7 @@
 <div class="title">Additional resources</div>
 <ul>
 <li>
-<p><a href="https://docs.gitlab.com/ee/integration/oauth_provider.html#authorized-applications">GitLab Docs: Authorized applications</a></p>
+<p><a href="https://docs.gitlab.com/integration/oauth_provider/">GitLab Docs: OAuth applications</a></p>
 </li>
 </ul>
 </div>
@@ -1296,6 +1305,9 @@ EOF</pre>
 </div>
 <div class="paragraph">
 <p>To configure OAuth 2.0 for another Gitlab provider, you have to repeat the steps above and create a second Gitlab OAuth Secret with a different name.</p>
+</div>
+<div class="paragraph">
+<p>To also enable OAuth sign-in to GitLab for the GitLab extension in workspaces, see <a href="../signing-in-to-gitlab-from-the-ide/" class="xref page">Sign in to GitLab from the IDE</a>.</p>
 </div>
 </div>
 </div>
