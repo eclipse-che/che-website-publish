@@ -1104,7 +1104,7 @@
           <a href="../../discover/what-is-che/">next</a>
         </li>
         <li class="version is-latest">
-          <a href="../../../stable/discover/what-is-che/">7.125.x</a>
+          <a href="../../../stable/discover/what-is-che/">7.126.x</a>
         </li>
       </ul>
     </li>
@@ -1130,7 +1130,7 @@
   <button class="version-menu-toggle" title="Show other versions of page">next</button>
   <div class="version-menu">
     <a class="version is-current" href="./">next</a>
-    <a class="version" href="../../../stable/administration-guide/checluster-custom-resource-fields-reference/">7.125.x</a>
+    <a class="version" href="../../../stable/administration-guide/checluster-custom-resource-fields-reference/">7.126.x</a>
   </div>
 </div>
 <div class="edit-this-page"><a href="https://github.com/eclipse-che/che-docs/edit/main/modules/administration-guide/pages/checluster-custom-resource-fields-reference.adoc">Edit this Page</a></div>
@@ -1623,6 +1623,11 @@ spec:
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">oAuthProxyContainer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OAuthProxyContainer configuration.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">persistUserHome</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PersistUserHome defines configuration options for persisting the user home directory in workspaces.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">{  "enabled": true}</p></td>
@@ -1753,7 +1758,7 @@ spec:
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">openShiftSecurityContextConstraint</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">OpenShift security context constraint to build containers.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the OpenShift SecurityContextConstraint name used to build containers. The SecurityContextConstraint must have a <code>app.kubernetes.io/part-of=che.eclipse.org</code> label.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">"container-build"</p></td>
 </tr>
 </tbody>
@@ -1780,7 +1785,7 @@ spec:
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">openShiftSecurityContextConstraint</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the OpenShift SecurityContextConstraint used to run containers.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the OpenShift SecurityContextConstraint name used to run containers. The SecurityContextConstraint must have a <code>app.kubernetes.io/part-of=che.eclipse.org</code> label.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">"container-run"</p></td>
 </tr>
 <tr>
@@ -2686,17 +2691,17 @@ spec:
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">disableSubdomainIsolation</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Disables subdomain isolation. Deprecated in favor of <code>che.eclipse.org/scm-github-disable-subdomain-isolation</code> annotation. See the following page for details: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-github/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-github/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disables subdomain isolation. Deprecated in favor of <code>che.eclipse.org/scm-github-disable-subdomain-isolation</code> annotation. See the following page for details: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-github/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-github/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">endpoint</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">GitHub server endpoint URL. Deprecated in favor of <code>che.eclipse.org/scm-server-endpoint</code> annotation. See the following page for details: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-github/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-github/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GitHub server endpoint URL. Deprecated in favor of <code>che.eclipse.org/scm-server-endpoint</code> annotation. See the following page for details: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-github/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-github/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">secretName</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded GitHub OAuth Client id and GitHub OAuth Client secret. See the following page for details: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-github/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-github/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded GitHub OAuth Client id and GitHub OAuth Client secret. See the following page for details: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-github/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-github/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -2718,12 +2723,12 @@ spec:
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">endpoint</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">GitLab server endpoint URL. Deprecated in favor of <code>che.eclipse.org/scm-server-endpoint</code> annotation. See the following page: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-gitlab/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-gitlab/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GitLab server endpoint URL. Deprecated in favor of <code>che.eclipse.org/scm-server-endpoint</code> annotation. See the following page: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-gitlab/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-gitlab/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">secretName</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded GitHub Application id and GitLab Application Client secret. See the following page: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-gitlab/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-gitlab/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded GitHub Application id and GitLab Application Client secret. See the following page: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-gitlab/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-gitlab/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -2745,12 +2750,12 @@ spec:
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">endpoint</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Bitbucket server endpoint URL. Deprecated in favor of <code>che.eclipse.org/scm-server-endpoint</code> annotation. See the following page: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-1-for-a-bitbucket-server/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-1-for-a-bitbucket-server/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bitbucket server endpoint URL. Deprecated in favor of <code>che.eclipse.org/scm-server-endpoint</code> annotation. See the following page: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-1-for-a-bitbucket-server/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-1-for-a-bitbucket-server/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">secretName</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded Bitbucket OAuth 1.0 or OAuth 2.0 data. See the following pages for details: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-1-for-a-bitbucket-server/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-1-for-a-bitbucket-server/</a> and <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-the-bitbucket-cloud/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-the-bitbucket-cloud/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded Bitbucket OAuth 1.0 or OAuth 2.0 data. See the following pages for details: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-1-for-a-bitbucket-server/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-1-for-a-bitbucket-server/</a> and <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-the-bitbucket-cloud/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-the-bitbucket-cloud/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -2772,7 +2777,7 @@ spec:
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">secretName</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded Azure DevOps Service Application ID and Client Secret. See the following page: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-microsoft-azure-devops-services" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-microsoft-azure-devops-services</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded Azure DevOps Service Application ID and Client Secret. See the following page: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-microsoft-azure-devops-services" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-microsoft-azure-devops-services</a></p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>

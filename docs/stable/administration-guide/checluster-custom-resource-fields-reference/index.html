@@ -45,7 +45,7 @@
   </nav>
 </header>
 <div class="body">
-<div class="nav-container" data-component="docs" data-version="7.125.x">
+<div class="nav-container" data-component="docs" data-version="7.126.x">
   <aside class="nav">
     <div class="panels">
 <div class="nav-panel-menu is-active" data-panel="menu">
@@ -485,6 +485,12 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../develop/distribute-claude-code-skills-with-lola/">Distribute AI skills with Lola</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../develop/override-recommended-ai-agent-configuration/">Override the recommended AI assistant configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../develop/disable-ai-agent-configuration-initialization/">Disable the AI assistant configuration initialization</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -721,6 +727,9 @@
     <a class="nav-link" href="../../integrate/connecting-to-github-using-device-authorization/">Connect to GitHub with device authorization</a>
   </li>
   <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../integrate/signing-in-to-gitlab-from-the-ide/">Sign in to GitLab from the IDE</a>
+  </li>
+  <li class="nav-item" data-depth="1">
     <a class="nav-link" href="../../integrate/managing-workspaces-with-apis/">Manage workspaces from the command line</a>
   </li>
   <li class="nav-item" data-depth="1">
@@ -935,6 +944,15 @@
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../enabling-container-run-capabilities/">Enabling container run capabilities</a>
   </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../preparing-a-lola-module/">Prepare a Lola module for Che workspaces</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../configuring-a-recommended-ai-agent-configuration/">Install the recommended AI assistant configuration in every workspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ref_ai-assistant-configuration/">AI assistant configuration reference</a>
+  </li>
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
@@ -958,6 +976,9 @@
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../configuring-workspaces-endpoints-base-domain/">Configuring workspace endpoints base domain</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../control-access-to-workspace-endpoints-with-oauth/">Control access to workspace endpoints with OAuth</a>
   </li>
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../configuring-proxy/">Configuring proxy</a>
@@ -1072,7 +1093,7 @@
 <div class="nav-panel-explore" data-panel="explore">
   <div class="context">
     <span class="title">Documentation</span>
-    <span class="version">7.125.x</span>
+    <span class="version">7.126.x</span>
   </div>
   <ul class="components">
     <li class="component is-current">
@@ -1082,7 +1103,7 @@
           <a href="../../../next/discover/what-is-che/">next</a>
         </li>
         <li class="version is-current is-latest">
-          <a href="../../discover/what-is-che/">7.125.x</a>
+          <a href="../../discover/what-is-che/">7.126.x</a>
         </li>
       </ul>
     </li>
@@ -1105,13 +1126,13 @@
   </ul>
 </nav>
 <div class="page-versions">
-  <button class="version-menu-toggle" title="Show other versions of page">7.125.x</button>
+  <button class="version-menu-toggle" title="Show other versions of page">7.126.x</button>
   <div class="version-menu">
     <a class="version" href="../../../next/administration-guide/checluster-custom-resource-fields-reference/">next</a>
-    <a class="version is-current" href="./">7.125.x</a>
+    <a class="version is-current" href="./">7.126.x</a>
   </div>
 </div>
-<div class="edit-this-page"><a href="https://github.com/eclipse-che/che-docs/edit/7.125.x/modules/administration-guide/pages/checluster-custom-resource-fields-reference.adoc">Edit this Page</a></div>
+<div class="edit-this-page"><a href="https://github.com/eclipse-che/che-docs/edit/7.126.x/modules/administration-guide/pages/checluster-custom-resource-fields-reference.adoc">Edit this Page</a></div>
 </div>
   <div class="content">
 <aside class="toc sidebar" data-title="Contents" data-levels="2">
@@ -1601,6 +1622,11 @@ spec:
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">oAuthProxyContainer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OAuthProxyContainer configuration.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">persistUserHome</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PersistUserHome defines configuration options for persisting the user home directory in workspaces.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">{  "enabled": true}</p></td>
@@ -1731,7 +1757,7 @@ spec:
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">openShiftSecurityContextConstraint</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">OpenShift security context constraint to build containers.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the OpenShift SecurityContextConstraint name used to build containers. The SecurityContextConstraint must have a <code>app.kubernetes.io/part-of=che.eclipse.org</code> label.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">"container-build"</p></td>
 </tr>
 </tbody>
@@ -1758,7 +1784,7 @@ spec:
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">openShiftSecurityContextConstraint</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the OpenShift SecurityContextConstraint used to run containers.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the OpenShift SecurityContextConstraint name used to run containers. The SecurityContextConstraint must have a <code>app.kubernetes.io/part-of=che.eclipse.org</code> label.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">"container-run"</p></td>
 </tr>
 <tr>
@@ -2664,17 +2690,17 @@ spec:
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">disableSubdomainIsolation</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Disables subdomain isolation. Deprecated in favor of <code>che.eclipse.org/scm-github-disable-subdomain-isolation</code> annotation. See the following page for details: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-github/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-github/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disables subdomain isolation. Deprecated in favor of <code>che.eclipse.org/scm-github-disable-subdomain-isolation</code> annotation. See the following page for details: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-github/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-github/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">endpoint</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">GitHub server endpoint URL. Deprecated in favor of <code>che.eclipse.org/scm-server-endpoint</code> annotation. See the following page for details: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-github/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-github/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GitHub server endpoint URL. Deprecated in favor of <code>che.eclipse.org/scm-server-endpoint</code> annotation. See the following page for details: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-github/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-github/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">secretName</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded GitHub OAuth Client id and GitHub OAuth Client secret. See the following page for details: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-github/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-github/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded GitHub OAuth Client id and GitHub OAuth Client secret. See the following page for details: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-github/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-github/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -2696,12 +2722,12 @@ spec:
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">endpoint</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">GitLab server endpoint URL. Deprecated in favor of <code>che.eclipse.org/scm-server-endpoint</code> annotation. See the following page: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-gitlab/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-gitlab/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GitLab server endpoint URL. Deprecated in favor of <code>che.eclipse.org/scm-server-endpoint</code> annotation. See the following page: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-gitlab/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-gitlab/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">secretName</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded GitHub Application id and GitLab Application Client secret. See the following page: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-gitlab/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-gitlab/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded GitHub Application id and GitLab Application Client secret. See the following page: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-gitlab/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-gitlab/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -2723,12 +2749,12 @@ spec:
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">endpoint</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Bitbucket server endpoint URL. Deprecated in favor of <code>che.eclipse.org/scm-server-endpoint</code> annotation. See the following page: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-1-for-a-bitbucket-server/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-1-for-a-bitbucket-server/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bitbucket server endpoint URL. Deprecated in favor of <code>che.eclipse.org/scm-server-endpoint</code> annotation. See the following page: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-1-for-a-bitbucket-server/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-1-for-a-bitbucket-server/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">secretName</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded Bitbucket OAuth 1.0 or OAuth 2.0 data. See the following pages for details: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-1-for-a-bitbucket-server/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-1-for-a-bitbucket-server/</a> and <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-the-bitbucket-cloud/" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-the-bitbucket-cloud/</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded Bitbucket OAuth 1.0 or OAuth 2.0 data. See the following pages for details: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-1-for-a-bitbucket-server/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-1-for-a-bitbucket-server/</a> and <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-the-bitbucket-cloud/" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-the-bitbucket-cloud/</a>.</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -2750,7 +2776,7 @@ spec:
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">secretName</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded Azure DevOps Service Application ID and Client Secret. See the following page: <a href="https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-microsoft-azure-devops-services" class="bare">https://www.eclipse.org/che/docs/stable/administration-guide/configuring-oauth-2-for-microsoft-azure-devops-services</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes secret, that contains Base64-encoded Azure DevOps Service Application ID and Client Secret. See the following page: <a href="https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-microsoft-azure-devops-services" class="bare">https://www.eclipse.org/che/docs/stable/integrate/configuring-oauth-2-for-microsoft-azure-devops-services</a></p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
